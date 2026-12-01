@@ -119,6 +119,10 @@ Sur Azure : 0 à 2 réplicas (mise à l'échelle jusqu'à zéro), sondes livenes
 
 ![Points de terminaison de l'API sur Azure](docs/captures/c-api-endpoints-azure.jpg)
 
+Mise à l'échelle jusqu'à zéro : sur 24 heures, l'API reste à 0 réplica sans trafic et ne monte à 1 que pendant le test de charge et le déploiement.
+
+![Nombre de réplicas de l'API sur 24 heures](docs/captures/c-replicas-zero.jpg)
+
 ## 5. Pipeline événementiel
 
 Pourquoi Event Grid (et pas un déclencheur Blob) : l'événement contient déjà le nom du blob, son ETag et sa taille, et l'abonnement est filtré côté Azure sur `Microsoft.Storage.BlobCreated` et sur le dossier `input/`. Un dépôt dans `output/` ou `rejected/` ne déclenche donc jamais le pipeline.
@@ -173,6 +177,8 @@ Contrats, réglages de la Function App et tests locaux : [docs/PIPELINE.md](docs
 - Métriques personnalisées de l'API : **`inferences`** (nombre de prédictions) et **`model_latency_ms`** (temps de calcul du modèle).
 - Alerte **`alerte-erreurs-agrinb27`** : plus de 5 requêtes en échec en 5 minutes → e-mail via le groupe d'actions `ag-agrinb27`. Elle a été déclenchée volontairement le 27/11 à 22:09 UTC, en envoyant une rafale de requêtes invalides à l'API.
 - Seconde alerte `alerte-api-4xx-agrinb27` sur la métrique Requests de la Container App (codes 4xx).
+
+![Alerte déclenchée le 27/11 (test volontaire) et le 01/12 (test de charge)](docs/captures/c-alertes-declenchees.jpg)
 
 Les 3 requêtes, avec résultats et captures : [docs/KQL.md](docs/KQL.md).
 
