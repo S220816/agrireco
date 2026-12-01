@@ -1,6 +1,8 @@
 # AgriReco — Partie A : modèle et API d'inférence
 
-Responsable : Stephie (rôle A). Dossiers : `model/` et `api/`.
+Responsable : Stephie JEAN JOSEPH (rôle A). Dossiers : `model/` et `api/`.
+
+Équipe : Stephie JEAN JOSEPH (A, modèle et API), Sarah Djemouai (B, pipeline et tableau de bord), Nour Attal (C, plateforme, CI/CD et supervision).
 
 ## 1. Jeu de données et tâche
 
@@ -54,7 +56,7 @@ Validation Pydantic : chaque mesure a des bornes réalistes (par exemple `ph` en
 Exemple d'appel :
 
 ```bash
-curl -X POST https://<adresse-de-l-api>/predict \
+curl -X POST https://api-agrinb27.whitepond-15a01181.francecentral.azurecontainerapps.io/predict \
   -H "Content-Type: application/json" \
   -d '{"N": 90, "P": 42, "K": 43, "temperature": 20.9, "humidity": 82, "ph": 6.5, "rainfall": 202.9}'
 ```
@@ -117,13 +119,13 @@ Deux métriques personnalisées :
 | Configuration | uniquement par variables d'environnement |
 
 À compléter après le déploiement :
-- [ ] Capture : `curl https://<adresse>/predict` qui répond depuis Internet
+- [x] Capture : `curl .../predict` qui répond depuis Internet (`docs/captures/05-predict-azure.png`)
 - [ ] Capture : nombre de réplicas à 0 sans trafic
 - [ ] Capture : métriques `inferences` et `model_latency_ms` dans Application Insights
 
 ## 7. Preuves (dossier `docs/captures/`)
 
-- [ ] Résultat de `train.py` (métriques)
-- [ ] Page `/docs` de l'API et réponse de `/predict`
-- [ ] Sortie de `pytest` (4 passed)
-- [ ] `docker ps` avec l'état « healthy » et la taille de l'image
+- [x] Résultat de `train.py` (métriques) : `01-entrainement.png`
+- [x] Page `/docs` de l'API et réponse de `/predict` : `04-swagger-predict.png`
+- [x] Sortie de `pytest` (4 passed) : `02-pytest.png`
+- [x] `docker ps` avec l'état « healthy » : `03-docker-healthy.png`
